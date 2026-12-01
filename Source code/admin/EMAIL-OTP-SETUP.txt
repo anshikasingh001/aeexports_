@@ -1,0 +1,22 @@
+AE EXPORTS - EMAIL OTP SECURITY UPGRADE
+
+Admin email configured in Worker source: arun71mehta@gmail.com
+OTP provider: Resend API
+
+IMPORTANT: OTP will NOT send until the sender domain/address is verified with Resend and Worker secrets are configured.
+
+1. Cloudflare Dashboard -> Workers & Pages -> api-3283 -> Settings -> Variables and Secrets.
+2. Add secret RESEND_API_KEY = your Resend API key (never put it in website HTML).
+3. Add secret EMAIL_FROM = AE EXPORTS <admin@YOUR-VERIFIED-DOMAIN> (must be verified in Resend).
+4. Keep existing DB D1 binding, SESSION_SECRET and other existing secrets unchanged.
+5. D1 -> ae-exports-db -> Console -> run AE-EXPORTS-D1-MIGRATION.sql.
+6. Deploy the updated Worker code.
+7. Upload the website ZIP to the existing static website Worker as you normally do.
+8. Test /api/health, then login: correct password -> email OTP -> verify OTP -> admin dashboard.
+
+Password rules: minimum 14 characters. Login OTP expires in 5 minutes; maximum 5 attempts.
+Forgot password: enter username, receive email OTP, then set a new password.
+Change password API: POST /api/admin/change-password with currentPassword and newPassword; requires admin session + CSRF token.
+
+Do not delete or replace your D1 database. The migration only creates the OTP table and indexes.
+This upgrade does not claim that all CMS, order/payment, customer CRUD, or server deployment/file-manager functions are complete. Those require separate verified API and hosting integration.

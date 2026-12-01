@@ -1,0 +1,26 @@
+AE EXPORTSS ADMIN UPGRADE — SETUP NOTES
+
+Included:
+- Existing navy/gold admin dashboard retained.
+- Login gate, logout, session check on page load.
+- Worker URL field on login page.
+- Payment records UI: create, status, amount, refund, transaction reference, delete, CSV export, print-to-PDF.
+- Visitor activity UI: page, time, referrer, device and screen size; CSV and print-to-PDF.
+- Reports section with complete report print-to-PDF and CSV exports.
+- Hardcoded dashboard KPI figures reset to zero and a warning labels starter catalogue/order/customer rows as preview content.
+
+IMPORTANT SECURITY / BACKEND REQUIREMENTS:
+1. Login UI calls POST /api/admin/login with JSON {username,password}, GET /api/admin/me, POST /api/admin/logout.
+2. Session is expected to be managed by a Secure, HttpOnly cookie. Frontend uses credentials: include and does not store the admin password/session token in localStorage.
+3. Worker CORS must allow the exact admin website origin (not *), Access-Control-Allow-Credentials: true, and OPTIONS preflight. Cookie attributes must match deployment topology (Secure; HttpOnly; appropriate SameSite; Path=/).
+4. Worker base URL is not embedded because it was not present in the supplied ZIP. Enter the deployed HTTPS Worker URL on the login screen.
+5. Payment and visitor records in this version are browser-local UI records. They are NOT synchronized to Cloudflare D1 and do NOT represent verified payment gateway transactions or all website visitors. For shared production data, implement authenticated D1 APIs:
+   GET/POST /api/admin/payments
+   DELETE /api/admin/payments/:id
+   GET /api/admin/visitors
+   POST /api/track/visit (public, rate-limited, privacy notice required)
+   and connect website checkout/payment webhook to store verified payment status.
+6. Visitor UI logs the admin page in the current browser only. To record public website visitors, add privacy-reviewed tracking on public pages and store events server-side. Do not collect sensitive data unnecessarily.
+7. PDF export opens browser print dialog; choose "Save as PDF". CSV files open in Excel/Sheets.
+8. Before production, replace demo dashboard figures, test Worker login/session/CORS, implement role/permissions, backups, audit logs, CSRF protection for cookie-authenticated writes, and review privacy/legal notices.
+9. This upgrade does not make browser-local payment data authoritative. Confirm payment against bank/payment gateway records.
