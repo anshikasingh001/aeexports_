@@ -1,0 +1,1 @@
+Upload the contents of this folder to the existing public website/static Worker for aeexports.com. Do not upload the API Worker source or SQL migration here. Deploy the API Worker separately using the API package.

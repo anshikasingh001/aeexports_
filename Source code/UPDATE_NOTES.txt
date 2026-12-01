@@ -1,0 +1,17 @@
+AE EXPORTS WEBSITE UPDATE
+
+Files updated:
+- products.html: refreshed public catalogue cards, removed product numbering/counts, no price display.
+- product.html: new product detail page, loads published product by ID from the existing public API; shows gallery, description, features, specifications, variants and applications; no price fields.
+- admin/index.html: removed dashboard product-count tile and product count label; added a dedicated Social Links sidebar shortcut to the existing Settings > Social media links editor; expanded product editor fields for features, specifications, dimensions, weight, packaging and applications.
+- css/style.css: responsive catalogue and product detail styling.
+- js/main.js: existing shared social-link synchronization retained; it applies admin-saved links to public header/footer social groups.
+- AE_EXPORTS_API_Worker.js: removed the 200-product cap from the public published-product list endpoint. Existing public product-detail and social-links endpoints retained.
+- favicon links added/ensured on public pages and admin page.
+
+Deployment:
+1. Upload website files to the existing static website Worker, preserving folders.
+2. Deploy AE_EXPORTS_API_Worker.js to the existing API Worker (api-3283).
+3. Do not change D1 bindings, secrets, login, password, OTP, or session settings.
+
+Public product details are available only for published/active products. Price/currency fields are not requested by the public product endpoints and are not rendered in the public catalogue/detail pages.

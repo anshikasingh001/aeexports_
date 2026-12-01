@@ -1,0 +1,29 @@
+AE EXPORTS ADMIN BACKEND UPDATE
+
+What changed:
+- Replaced public/business contact email addresses throughout public HTML pages with aeexports26@gmail.com.
+- Connected Admin > Website Content fields to authenticated D1 API storage:
+  hero heading, hero description, primary button label/link, contact email, contact phone.
+- Connected Admin > Settings > Store information fields to authenticated D1 API storage:
+  business name, website URL, business email, phone number, business address.
+- Public website fetches the saved website content/store profile from /api/site-settings.
+- Existing Social Links API and UI are preserved.
+
+What was deliberately NOT changed:
+- Admin login, password, session, CSRF, OTP generation and OTP recipient.
+- Social links logic.
+- Existing database tables/data. The update uses the existing site_settings table.
+
+OTP note:
+- The admin OTP recipient remains the existing address configured in AE_EXPORTS_API_Worker.js. It was deliberately not changed because the request said not to change login.
+- Public/business contact email is aeexports26@gmail.com.
+
+Deploy:
+1. Update the API Worker using AE_EXPORTS_API_Worker.js and deploy.
+2. Upload the static website files from this ZIP to the existing static hosting/Worker.
+3. Sign in to /admin/, edit Website Content or Settings, and save.
+4. Refresh the public website to see saved homepage content and contact email/phone.
+5. Test after deployment; source code syntax was checked, but live Cloudflare/D1 deployment was not performed here.
+
+Limitations:
+- This update specifically wires Website Content and Store information. It does not claim to complete backend workflows for every other dashboard module (orders, payments, visitors, quotations).

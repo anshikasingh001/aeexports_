@@ -1,0 +1,21 @@
+AE EXPORTS — UI REPAIR PACKAGE
+
+This package repairs the website and admin UI layout.
+
+Included fixes:
+- Admin sidebar now has a visible vertical scrollbar so lower menu items remain reachable.
+- Social Links is the first item under Configuration and its settings panel is placed at the top of the Settings page.
+- Admin tables can scroll horizontally instead of cutting off columns/rows on smaller screens.
+- Public products grid has responsive 3/2/1/4-column layouts for desktop/tablet/mobile/wide screens.
+- Product cards and product details use consistent responsive spacing and image sizing.
+- Public product page contains no price display.
+
+DEPLOY:
+1. Extract this ZIP.
+2. Upload the CONTENTS (including admin/, css/, js/, favicon files and HTML files) to the existing static website Worker, preserving folder structure.
+3. Do not upload the website files into an extra nested folder.
+4. Hard refresh the site with Ctrl+F5.
+
+API:
+This UI-only repair uses the existing API routes. No API Worker redeployment is required for these layout changes.
+Keep the existing login, password, OTP, D1 binding and secrets unchanged.
